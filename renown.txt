@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warband Party Size Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input[type="number"], input[type="checkbox"] {
+      margin-bottom: 10px;
+      padding: 6px;
+      width: 100%;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 15px;
+      margin-right: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Mount & Blade: Warband Party Size Calculator</h2>
+
+  <label for="leadership">Leadership:</label>
+  <input type="number" id="leadership" min="0">
+
+  <label for="charisma">Charisma:</label>
+  <input type="number" id="charisma" min="0">
+
+  <label for="renown">Renown:</label>
+  <input type="number" id="renown" min="0">
+
+  <label for="level">Player Level:</label>
+  <input type="number" id="level" min="1">
+
+  <label for="castles">Castles Owned:</label>
+  <input type="number" id="castles" min="0">
+
+  <label>
+    <input type="checkbox" id="marshal"> Are you a Marshal?
+  </label>
+
+  <button onclick="calculatePartySize()">Calculate</button>
+  <button onclick="resetFields()">Reset</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculatePartySize() {
+      const leadership = parseInt(document.getElementById("leadership").value) || 0;
+      const charisma = parseInt(document.getElementById("charisma").value) || 0;
+      const renown = parseFloat(document.getElementById("renown").value) || 0;
+      const level = parseInt(document.getElementById("level").value) || 1;
+      const castles = parseInt(document.getElementById("castles").value) || 0;
+      const isMarshal = document.getElementById("marshal").checked;
+
+      let base = 10 + (leadership * 10) + (charisma * 2) + (renown / 25);
+      if (isMarshal) base += 20;
+      base += castles * 20;
+
+      const multiplier = (80 + level) / 80;
+      const result = Math.floor(base * multiplier);
+
+      document.getElementById("result").innerText = `Maximum Party Size: ${result}`;
+    }
+
+    function resetFields() {
+      document.getElementById("leadership").value = '';
+      document.getElementById("charisma").value = '';
+      document.getElementById("renown").value = '';
+      document.getElementById("level").value = '';
+      document.getElementById("castles").value = '';
+      document.getElementById("marshal").checked = false;
+      document.getElementById("result").innerText = '';
+    }
+  </script>
+
+</body>
+</html>
